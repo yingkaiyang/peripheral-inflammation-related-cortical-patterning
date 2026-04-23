@@ -1,0 +1,55 @@
+project_root: "."
+data_dir: "data"
+results_dir: "results"
+
+atlases:
+  primary: "DK"              # Desikan-Killiany, 66 parcels
+  sensitivity: "a2009s"      # Destrieux, 148 parcels
+
+thresholds:
+  crp_exclusion: 10          # mg/L; participants with CRP >= 10 dropped within the SEM subset
+  pls_z: 3
+  pls_fdr: 0.01
+  enrichment_fdr: 0.05
+  bonferroni_roi_alpha: 0.05
+
+permutations:
+  spin: 5000
+  gene_set: 5000
+  bootstrap: 5000
+
+prs:
+  p_value_thresholds:
+    - 5e-8
+    - 1e-6
+    - 5e-6
+    - 1e-5
+    - 5e-5
+    - 1e-4
+    - 5e-4
+    - 0.001
+    - 0.005
+    - 0.01
+    - 0.05
+    - 0.1
+    - 0.5
+    - 1
+  clump_kb: 250
+  clump_r2: 0.1
+
+ahba:
+  ibf_threshold: 0.5
+  probe_selection: "diff_stability"
+  donor_probes: "aggregate"
+  sample_norm: "srs"
+  gene_norm: "srs"
+  norm_matched: true
+  region_agg: "donors"
+  agg_metric: "mean"
+  corrected_mni: true
+  reannotated: true
+  hemisphere: "left"         # AHBA right-hemisphere coverage limited
+
+neurotransmitter:
+  distance_cv_train_frac: 0.75
+  univariate_fdr: 0.05
